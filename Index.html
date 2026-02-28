@@ -1,0 +1,578 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;My Notes&lt;/title&gt;</p>
+<p class="p2"><span class="Apple-converted-space">    </span></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="apple-mobile-web-app-capable" content="yes"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="apple-mobile-web-app-title" content="Notes"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="theme-color" content="#f2f2f7"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="apple-touch-icon" href="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Apple_Notes_icon.svg/1024px-Apple_Notes_icon.svg.png"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="manifest" id="manifestLink"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.googleapis.com"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link rel="preconnect" href="https://fonts.gstatic.com" crossorigin&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&amp;family=Kalam:wght@300;400;700&amp;family=Permanent+Marker&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Roboto:wght@300;400;500;700&amp;family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* --- Themes --- */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--apple-yellow: #d4a017;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--bg-base: #f2f2f7;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>--bg-surface: #ffffff;<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>--text-main: #000000;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--text-muted: #8a8a8e;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--separator: #c6c6c8;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--nav-bg: rgba(242, 242, 247, 0.85);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--toolbar-bg: #f9f9f9;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--overlay-color: rgba(255, 255, 255, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>[data-theme="dark"] {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--apple-yellow: #ecc238;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--bg-base: #000000;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--bg-surface: #1c1c1e;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--text-main: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--text-muted: #8e8e93;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--separator: #38383a;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--nav-bg: rgba(28, 28, 30, 0.85);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--toolbar-bg: #2c2c2e;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>--overlay-color: rgba(0, 0, 0, 0.7);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>* {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-sizing: border-box;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>margin: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-tap-highlight-color: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>body, html {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100dvh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--bg-base);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--text-main);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* --- App Layout &amp; Animations --- */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.app-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.view {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 0; left: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--bg-base);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>#listView { transform: translateX(0); z-index: 1; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>#editorView { transform: translateX(100%); z-index: 2; box-shadow: -5px 0 25px rgba(0,0,0,0.15); background-color: var(--bg-surface); }</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.show-editor #listView { transform: translateX(-25%); }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.show-editor #editorView { transform: translateX(0); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* --- Shared UI Elements --- */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-text {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: var(--apple-yellow);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: none; border: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 17px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 8px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-text:active { opacity: 0.6; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.top-nav {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 55px; /* Slightly taller for modern phone notches */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding-top: env(safe-area-inset-top); /* Adapts to iOS notch */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--nav-bg);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>backdrop-filter: blur(10px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>-webkit-backdrop-filter: blur(10px);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 0.5px solid var(--separator);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.nav-right-group {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* --- LIST VIEW --- */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.list-header {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 10px 16px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.list-header h1 { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.notes-list {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-grow: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 0 16px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.note-card {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--bg-surface);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px 16px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>cursor: pointer;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-bottom: 0.5px solid var(--separator);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.note-card:first-child { border-top-left-radius: 10px; border-top-right-radius: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.note-card:last-child { border-bottom: none; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.note-card:active { background-color: var(--separator); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.note-card-title { font-size: 16px; font-weight: 600; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.note-card-preview { font-size: 15px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 8px;}</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.label-badge { background-color: var(--separator); color: var(--text-main); font-size: 11px; padding: 2px 6px; border-radius: 6px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.pin-indicator { color: var(--text-muted); font-size: 12px; margin-right: 6px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.bottom-toolbar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex; justify-content: space-between; align-items: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 12px 20px calc(24px + env(safe-area-inset-bottom));<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--toolbar-bg);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-top: 0.5px solid var(--separator);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.note-count { font-size: 12px; color: var(--text-muted); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* --- EDITOR VIEW --- */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.timestamp { font-size: 12px; color: var(--text-muted); font-weight: 500; text-align: center; flex-grow: 1;}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.editor-wrapper {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-grow: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-size: cover;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-position: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--bg-surface);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-direction: column;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.editor-overlay {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: absolute; inset: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--overlay-color);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>pointer-events: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: none;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.editor-content {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: relative; z-index: 2;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex; flex-direction: column; flex-grow: 1;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow-y: auto;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>input.title-input {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 28px; font-weight: 700;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: none; background: transparent; color: var(--text-main);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>outline: none; margin-bottom: 10px; width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input.title-input::placeholder { color: var(--text-muted); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>textarea.body-input {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>flex-grow: 1; width: 100%; border: none; background: transparent;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>resize: none; outline: none; color: var(--text-main);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 17px; line-height: 1.5; padding-bottom: 50px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>textarea.body-input::placeholder { color: var(--text-muted); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* Editor Bottom Toolbar */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.editor-bottom-bar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: var(--toolbar-bg);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-top: 0.5px solid var(--separator);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 10px 16px calc(24px + env(safe-area-inset-bottom));</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 10;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.tool-group { display: flex; gap: 8px; align-items: center; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>select, input[type="number"], input.label-input {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background: var(--bg-surface); color: var(--text-main);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border: 0.5px solid var(--separator); border-radius: 8px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 6px 10px; font-size: 14px; outline: none;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>select { max-width: 120px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>input.label-input { width: 90px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.file-upload-wrapper { position: relative; display: inline-block; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.file-upload-wrapper input[type=file] { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>.btn-tool { background: transparent; border: none; font-size: 20px; cursor: pointer; padding: 4px; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.text-danger { color: #ff3b30 !important; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.is-pinned { color: var(--apple-yellow) !important; opacity: 1 !important; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/* --- Fonts --- */</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.font-sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.font-serif { font-family: Georgia, 'Times New Roman', Times, serif; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.font-mono { font-family: Menlo, Monaco, Consolas, "Courier New", monospace; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.font-roboto { font-family: 'Roboto', sans-serif; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.font-playfair { font-family: 'Playfair Display', serif; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.font-space { font-family: 'Space Mono', monospace; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.font-handwritten { font-family: 'Caveat', cursive; font-size: 1.3em; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.font-kalam { font-family: 'Kalam', cursive; font-size: 1.1em; }</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.font-marker { font-family: 'Permanent Marker', cursive; font-size: 1.1em; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="app-container" id="app"&gt;</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="listView" class="view"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="top-nav" style="border: none; background: transparent;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="btn-text" id="themeToggle" style="margin-left: auto;"&gt;Theme&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="list-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h1&gt;Notes&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div id="notesList" class="notes-list"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bottom-toolbar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div style="width: 24px;"&gt;&lt;/div&gt; &lt;span class="note-count" id="noteCount"&gt;0 Notes&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="btn-text" id="newNoteBtn" style="font-size: 24px; padding: 0;"&gt;📝&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="editorView" class="view"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="top-nav"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button class="btn-text" id="backBtn"&gt;❮ Notes&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;span class="timestamp" id="noteDate"&gt;October 24 at 9:41 AM&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="nav-right-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="btn-text" id="pinBtn" style="font-size: 18px; padding-right: 8px; opacity: 0.5;"&gt;📌&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="btn-text" id="shareBtn" style="font-size: 18px; padding-right: 8px;"&gt;📤&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="btn-text text-danger" id="deleteBtn" style="font-size: 18px;"&gt;🗑️&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="editor-wrapper" id="editorWrapper"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="editor-overlay" id="editorOverlay"&gt;&lt;/div&gt;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="editor-content"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="noteTitle" class="title-input" placeholder="Title"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;textarea id="noteArea" class="body-input font-sans" placeholder="Start typing..."&gt;&lt;/textarea&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="editor-bottom-bar"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="tool-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select id="fontFamilySelector"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;optgroup label="System Fonts"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="font-sans"&gt;Default&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="font-serif"&gt;Serif&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="font-mono"&gt;Mono&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/optgroup&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;optgroup label="Clean &amp; Classic"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="font-roboto"&gt;Roboto&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="font-playfair"&gt;Playfair&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="font-space"&gt;Space Mono&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/optgroup&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;optgroup label="Handwritten"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="font-handwritten"&gt;Caveat&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="font-kalam"&gt;Kalam&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;option value="font-marker"&gt;Marker&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/optgroup&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="number" id="fontSizeSelector" value="17" min="10" max="72" style="width: 50px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="tool-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="noteLabel" class="label-input" placeholder="🏷️ Label"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="tool-group"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="file-upload-wrapper"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;button class="btn-tool" title="Add Background"&gt;🖼️&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;input type="file" id="bgUploader" accept="image/*"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button class="btn-tool text-danger" id="clearBgBtn" style="display:none; font-size: 16px;"&gt;✕&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Dynamic PWA Manifest Generation ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const manifest = {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>name: "My Notes",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>short_name: "Notes",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: "standalone",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background_color: "#f2f2f7",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>theme_color: "#f2f2f7",</p>
+<p class="p1"><span class="Apple-converted-space">            </span>icons: [{</p>
+<p class="p1"><span class="Apple-converted-space">                </span>src: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Apple_Notes_icon.svg/512px-Apple_Notes_icon.svg.png",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sizes: "512x512",</p>
+<p class="p1"><span class="Apple-converted-space">                </span>type: "image/png"</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}]</p>
+<p class="p1"><span class="Apple-converted-space">        </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const manifestString = JSON.stringify(manifest);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('manifestLink').setAttribute('href', 'data:application/json;charset=utf-8,' + encodeURIComponent(manifestString));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- State Management ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let notes = JSON.parse(localStorage.getItem('appleNotesClone'));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (!notes) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>notes = [</p>
+<p class="p1"><span class="Apple-converted-space">                </span>{ id: '1', title: 'Welcome to Notes', content: 'This looks just like Apple Notes!\n\nTry uploading a custom background or changing the font using the toolbar below.', label: 'Guide', fontFamily: 'font-sans', fontSize: '17', bgImage: '', date: new Date().toISOString(), pinned: false }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveData();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentNoteId = null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- DOM Elements ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const app = document.getElementById('app');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const notesListEl = document.getElementById('notesList');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const noteCountEl = document.getElementById('noteCount');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const themeToggle = document.getElementById('themeToggle');</p>
+<p class="p2"><span class="Apple-converted-space">        </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Editor Elements</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const noteDate = document.getElementById('noteDate');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const noteTitle = document.getElementById('noteTitle');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const noteLabel = document.getElementById('noteLabel');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const noteArea = document.getElementById('noteArea');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const fontFamilySelector = document.getElementById('fontFamilySelector');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const fontSizeSelector = document.getElementById('fontSizeSelector');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const bgUploader = document.getElementById('bgUploader');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const editorWrapper = document.getElementById('editorWrapper');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const editorOverlay = document.getElementById('editorOverlay');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const clearBgBtn = document.getElementById('clearBgBtn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const shareBtn = document.getElementById('shareBtn');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const pinBtn = document.getElementById('pinBtn');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Formatting Dates (Apple Style) ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function formatAppleDate(dateString) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const date = new Date(dateString);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Theme Logic ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function setTheme(theme) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (theme === 'dark') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.documentElement.setAttribute('data-theme', 'dark');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.documentElement.removeAttribute('data-theme');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>localStorage.setItem('savedTheme', theme);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>themeToggle.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const isDark = document.documentElement.getAttribute('data-theme') === 'dark';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTheme(isDark ? 'light' : 'dark');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Rendering the List ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function renderList() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>notesListEl.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>noteCountEl.innerText = `${notes.length} Note${notes.length !== 1 ? 's' : ''}`;</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Sort notes: Pinned first, then by newest date</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const sortedNotes = [...notes].sort((a, b) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (a.pinned &amp;&amp; !b.pinned) return -1;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!a.pinned &amp;&amp; b.pinned) return 1;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return new Date(b.date) - new Date(a.date);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>sortedNotes.forEach(note =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const card = document.createElement('div');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>card.className = 'note-card';</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>const title = note.title || 'New Note';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const previewText = note.content ? note.content.substring(0, 40) + '...' : 'No additional text';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const labelHTML = note.label ? `&lt;span class="label-badge"&gt;${note.label}&lt;/span&gt;` : '';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const pinHTML = note.pinned ? `&lt;span class="pin-indicator"&gt;📌&lt;/span&gt;` : '';</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>card.innerHTML = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="note-card-title"&gt;${pinHTML} ${title}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="note-card-preview"&gt;${labelHTML} ${previewText}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p2"><span class="Apple-converted-space">                </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>card.addEventListener('click', () =&gt; openEditor(note.id));</p>
+<p class="p1"><span class="Apple-converted-space">                </span>notesListEl.appendChild(card);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Editor Logic ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function openEditor(id) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentNoteId = id;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const note = notes.find(n =&gt; n.id === id);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>noteTitle.value = note.title;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>noteArea.value = note.content;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>noteLabel.value = note.label || '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>noteDate.innerText = formatAppleDate(note.date);</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Apply Pin Status</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(note.pinned) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>pinBtn.classList.add('is-pinned');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>pinBtn.classList.remove('is-pinned');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Apply PER-NOTE formatting</p>
+<p class="p1"><span class="Apple-converted-space">            </span>noteArea.className = `body-input ${note.fontFamily}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>noteArea.style.fontSize = note.fontSize + 'px';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fontFamilySelector.value = note.fontFamily;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>fontSizeSelector.value = note.fontSize;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Apply PER-NOTE background</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (note.bgImage) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>editorWrapper.style.backgroundImage = `url(${note.bgImage})`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>editorOverlay.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>clearBgBtn.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>editorWrapper.style.backgroundImage = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>editorOverlay.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>clearBgBtn.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>app.classList.add('show-editor');</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function closeEditor() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>app.classList.remove('show-editor');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentNoteId = null;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderList();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Saving Logic ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function saveData() { localStorage.setItem('appleNotesClone', JSON.stringify(notes)); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateCurrentNote(key, value) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!currentNoteId) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const noteIndex = notes.findIndex(n =&gt; n.id === currentNoteId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (noteIndex &gt; -1) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>notes[noteIndex][key] = value;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>notes[noteIndex].date = new Date().toISOString(); // Update timestamp on edit</p>
+<p class="p1"><span class="Apple-converted-space">                </span>saveData();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Event Listeners for Editor ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>noteTitle.addEventListener('input', (e) =&gt; updateCurrentNote('title', e.target.value));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>noteArea.addEventListener('input', (e) =&gt; updateCurrentNote('content', e.target.value));</p>
+<p class="p1"><span class="Apple-converted-space">        </span>noteLabel.addEventListener('input', (e) =&gt; updateCurrentNote('label', e.target.value));</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>fontFamilySelector.addEventListener('change', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>noteArea.className = `body-input ${e.target.value}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateCurrentNote('fontFamily', e.target.value);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>fontSizeSelector.addEventListener('input', (e) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>noteArea.style.fontSize = e.target.value + 'px';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateCurrentNote('fontSize', e.target.value);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Pin Feature ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>pinBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const noteIndex = notes.findIndex(n =&gt; n.id === currentNoteId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (noteIndex &gt; -1) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>notes[noteIndex].pinned = !notes[noteIndex].pinned;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>saveData();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (notes[noteIndex].pinned) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>pinBtn.classList.add('is-pinned');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>pinBtn.classList.remove('is-pinned');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Share Feature ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>shareBtn.addEventListener('click', async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const currentNote = notes.find(n =&gt; n.id === currentNoteId);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!currentNote) return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const textToShare = `${currentNote.title ? currentNote.title + '\n\n' : ''}${currentNote.content}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (navigator.share) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>try { await navigator.share({ title: currentNote.title || 'My Note', text: textToShare }); } catch (err) {}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>navigator.clipboard.writeText(textToShare).then(() =&gt; { alert('Note copied to your clipboard!'); });</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- PER-NOTE Background Upload ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>bgUploader.addEventListener('change', function(e) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const file = e.target.files[0];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (file) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const reader = new FileReader();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>reader.onload = function(event) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const imageUrl = event.target.result;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>editorWrapper.style.backgroundImage = `url(${imageUrl})`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>editorOverlay.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>clearBgBtn.style.display = 'block';</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>updateCurrentNote('bgImage', imageUrl);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>reader.readAsDataURL(file);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>clearBgBtn.addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>editorWrapper.style.backgroundImage = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>editorOverlay.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>bgUploader.value = '';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>clearBgBtn.style.display = 'none';</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateCurrentNote('bgImage', '');<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Navigation Buttons ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('newNoteBtn').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newId = Date.now().toString();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const newNote = {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>id: newId, title: '', content: '', label: '',</p>
+<p class="p1"><span class="Apple-converted-space">                </span>fontFamily: 'font-sans', fontSize: '17', bgImage: '', date: new Date().toISOString(), pinned: false</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">            </span>notes.unshift(newNote);<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>saveData();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>openEditor(newId);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('deleteBtn').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if(confirm("Delete this note?")) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>notes = notes.filter(n =&gt; n.id !== currentNoteId);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>saveData();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>closeEditor();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.getElementById('backBtn').addEventListener('click', closeEditor);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Init ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>window.addEventListener('DOMContentLoaded', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const savedTheme = localStorage.getItem('savedTheme');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (savedTheme) { setTheme(savedTheme); }<span class="Apple-converted-space"> </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>else if (window.matchMedia &amp;&amp; window.matchMedia('(prefers-color-scheme: dark)').matches) { setTheme('dark'); }</p>
+<p class="p1"><span class="Apple-converted-space">            </span>renderList();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
